@@ -20,6 +20,7 @@ VAR
     fbReset			: ARRAY[1..cNumAxes] OF MC_Reset;
 	fbPower			: ARRAY[1..cNumAxes] OF MC_Power;
     fbMoveAbs		: ARRAY[1..cNumAxes] OF MC_MoveAbsolute;
+    fbHalt          : ARRAY[1..cNumAxes] OF MC_Halt;
 	fbMoveRel		: ARRAY[1..cNumAxes] OF MC_MoveRelative;
 	//fbSetPosOffset	: FB_SetPositionOffset;	
 	
@@ -33,6 +34,9 @@ VAR
     bReset			: BOOL;
     bEnableAll		: BOOL;
     bMoveAbs		: BOOL;
+    bHalt           : BOOL;
+    bHaltBusy       : BOOL;
+    bMoveNeedsRelease : BOOL;
 	bMoveAbsExecute	: BOOL;
 
     TargetPos :  LREAL;
@@ -92,8 +96,25 @@ END_FOR
 //	Memory:= ePositionOffsetMemory_Drive);
 	
 // MOVE ABSOLUTE
-//Move condition
-bMoveAbsExecute := bMoveAbs AND bAllAxesPowered;
+// Evaluate all halt commands before issuing any move command.
+bHaltBusy := FALSE;
+FOR i := 1 TO cNumAxes DO
+    fbHalt[i](
+        Axis       := Axis[i],
+        Execute    := bHalt,
+        BufferMode := MC_Aborting
+    );
+    bHaltBusy := bHaltBusy OR fbHalt[i].Busy;
+END_FOR
+
+// Discard a Move press made while Halt is requested or still braking.
+IF bHalt OR bHaltBusy THEN
+    bMoveNeedsRelease := bMoveAbs;
+ELSIF NOT bMoveAbs THEN
+    bMoveNeedsRelease := FALSE;
+END_IF
+bMoveAbsExecute := bMoveAbs AND bAllAxesPowered AND NOT bHalt
+                   AND NOT bHaltBusy AND NOT bMoveNeedsRelease;
 
 //Move all axes
 FOR i := 1 TO cNumAxes DO
@@ -136,6 +157,12 @@ FOR i := 1 TO cNumAxes DO
         AxisDiag[i].ErrorID := fbReset[i].ErrorID;
         AxisDiag[i].eSource := E_ErrorSource.Reset;
 
+
+    ELSIF fbHalt[i].Error THEN
+
+        AxisDiag[i].bError := TRUE;
+        AxisDiag[i].ErrorID := fbHalt[i].ErrorID;
+        AxisDiag[i].eSource := E_ErrorSource.Halt;
 
     ELSIF fbMoveAbs[i].Error THEN
 
