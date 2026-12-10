@@ -39,9 +39,8 @@ VAR
     bRequestHalt    : BOOL;
     bMoveAbsExecute : BOOL;
     bSwitchesArmed  : BOOL;
-    nSwitchCommand  : USINT;
-    nActiveTarget   : USINT; // 0 = idle, 1 = 5000, 2 = zero
-    nRequestedTarget : USINT;
+    bSelectorOff    : BOOL;
+    RequestedPos    : LREAL;
     TargetPos       : LREAL;
     TargetVel :  LREAL;
 	
@@ -89,24 +88,24 @@ FOR i := 1 TO cNumAxes DO
 
 END_FOR
 
-// Shared selector: DI1 is bit 0, DI2 is bit 1. DI3 and DI4 are spare.
-nSwitchCommand := BOOL_TO_USINT(GVL_IO.bDi1) + 2 * BOOL_TO_USINT(GVL_IO.bD21);
-CASE nSwitchCommand OF
-    0:    nRequestedTarget := 0; // Halt
-    1:    nRequestedTarget := 1; // Move to 5000
-    2, 3: nRequestedTarget := 2; // Move negative / return to zero
-END_CASE
+// DI2 DI1: 00 = halt, 01 = 5000, 10 or 11 = zero.
+bSelectorOff := NOT (GVL_IO.bDi1 OR GVL_IO.bD21);
+IF GVL_IO.bD21 THEN
+    RequestedPos := 0.0;
+ELSE
+    RequestedPos := 5000.0; // Used only when DI1 is on.
+END_IF
 
 // A held selector must pass through 00 after power-up or manual halt.
 IF NOT bAllAxesPowered OR bHalt THEN
     bSwitchesArmed := FALSE;
-ELSIF nSwitchCommand = 0 THEN
+ELSIF bSelectorOff THEN
     bSwitchesArmed := TRUE;
 END_IF
 
 // Stop an unfinished move before reusing its FB for another target.
-bRequestHalt := bHalt OR NOT bSwitchesArmed OR (nRequestedTarget = 0)
-                OR (bMoveBusy AND (nRequestedTarget <> nActiveTarget));
+bRequestHalt := NOT bSwitchesArmed OR bSelectorOff
+                OR (bMoveBusy AND (RequestedPos <> TargetPos));
 bHaltBusy := FALSE;
 FOR i := 1 TO cNumAxes DO
     fbHalt[i](
@@ -117,19 +116,11 @@ FOR i := 1 TO cNumAxes DO
     bHaltBusy := bHaltBusy OR fbHalt[i].Busy;
 END_FOR
 
-// Issue one rising edge per target, with a low scan between commands.
-IF bRequestHalt OR bHaltBusy THEN
+// Holding Execute high sends the move once. Drop it before a new target.
+IF bRequestHalt OR bHaltBusy OR (bMoveAbsExecute AND (RequestedPos <> TargetPos)) THEN
     bMoveAbsExecute := FALSE;
-    nActiveTarget := 0;
-ELSIF bMoveAbsExecute THEN
-    bMoveAbsExecute := FALSE;
-ELSIF nRequestedTarget <> nActiveTarget THEN
-    nActiveTarget := nRequestedTarget;
-    IF nActiveTarget = 1 THEN
-        TargetPos := 5000.0;
-    ELSE
-        TargetPos := 0.0;
-    END_IF
+ELSE
+    TargetPos := RequestedPos;
     bMoveAbsExecute := TRUE;
 END_IF
 
