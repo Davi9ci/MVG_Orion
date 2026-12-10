@@ -1,0 +1,8 @@
+{
+  "tools": [
+    "ba-filesearch-mcp__get_doc_index",
+    "ba-filesearch-mcp__search_docs",
+    "sysman-mcp__get_target_state",
+    "sysman-mcp__list_targets"
+  ]
+}

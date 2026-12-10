@@ -1,0 +1,175 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.15">
+  <POU Name="MAIN" Id="{52e48c36-38e3-41ca-ab8f-2aad529c5249}" SpecialFunc="None">
+    <Declaration><![CDATA[PROGRAM MAIN
+
+VAR CONSTANT
+    cNumAxes : INT := 2;
+END_VAR
+
+VAR
+	//Safety variables
+	bRun 		AT%Q*	:BOOL;
+	bAck		AT%Q*	:BOOL;
+	bAckMotors	AT%Q*	:BOOL;
+	
+	//Axis decleration		
+    Axis : ARRAY[1..cNumAxes] OF AXIS_REF;
+
+    // One FB instance per axis
+    fbReset			: ARRAY[1..cNumAxes] OF MC_Reset;
+	fbPower			: ARRAY[1..cNumAxes] OF MC_Power;
+    fbMoveAbs		: ARRAY[1..cNumAxes] OF MC_MoveAbsolute;
+	fbMoveRel		: ARRAY[1..cNumAxes] OF MC_MoveRelative;
+	//fbSetPosOffset	: FB_SetPositionOffset;	
+	
+	// Physical digital inputs — map each element to its sensor
+	// Assumption: TRUE = Limit reached 
+	//             FALSE = Circuit healthy / limit not reached
+	bFLS AT%I*	: ARRAY[1..cNumAxes] OF BOOL;
+	bRLS AT%I*	: ARRAY[1..cNumAxes] OF BOOL;
+	
+    // Manual commands, changed from online mode
+    bReset			: BOOL;
+    bEnableAll		: BOOL;
+    bMoveAbs		: BOOL;
+	bMoveAbsExecute	: BOOL;
+
+    TargetPos :  LREAL;
+    TargetVel :  LREAL;
+	
+
+	bSetOffset		: BOOL;	// Execute position offeset to drive memory
+	iOffsetAxis		: INT;	// Axis selected by maintenance
+	bAllAxesPowered	: BOOL;	
+
+
+	AxisDiag : ARRAY[1..cNumAxes] OF ST_AxisDiagnostic;
+	ErrorAxis		: INT;
+	ErrorID			: UDINT;	// error ID
+	PreviousErrorID : UDINT;
+	errDesc			: STRING;	// error description
+	
+	i : INT;
+	
+END_VAR
+]]></Declaration>
+    <Implementation>
+      <ST><![CDATA[// Initialize global status for this PLC cycle
+// --------------------------------------------------------
+bAllAxesPowered := TRUE;
+
+// Execute all axis logic
+// --------------------------------------------------------
+
+// Power and Reset
+FOR i := 1 TO cNumAxes DO
+
+    fbReset[i](
+        Axis    := Axis[i],
+        Execute := bReset
+    );
+	
+    fbPower[i](
+        Axis            := Axis[i],
+        Enable          := bEnableAll,
+        Enable_Positive := TRUE, //NOT bFLS[i],
+        Enable_Negative := TRUE, //NOT bRLS[i],
+        Override        := 100.0
+    );
+	
+    bAllAxesPowered := bAllAxesPowered AND fbPower[i].Status;
+
+END_FOR
+
+//Set Position Offset - Saved in the drive
+//fbSetPosOffset(
+//	Axis:= Axis[iOffsetAxis],
+//	Execute:= bSetOffset , 
+//	Position:= 0 , 
+//	Relative:= , 
+//	Feedback:= ePositionOffsetFeedback1 , 
+//	Memory:= ePositionOffsetMemory_Drive);
+	
+// MOVE ABSOLUTE
+//Move condition
+bMoveAbsExecute := bMoveAbs AND bAllAxesPowered;
+
+//Move all axes
+FOR i := 1 TO cNumAxes DO
+
+	fbMoveAbs[i](
+		Axis         := Axis[i],
+		Execute      := bMoveAbsExecute,
+		Position     := TargetPos,
+		Velocity     := TargetVel,
+		Acceleration := ,
+		Deceleration := ,
+		Jerk         := ,
+		BufferMode   := MC_Aborting
+	);
+	
+END_FOR
+
+// Axis diagnostics
+// --------------------------------------------------------
+ErrorID := 0;
+ErrorAxis := 0;
+
+FOR i := 1 TO cNumAxes DO
+
+    AxisDiag[i].bError := FALSE;
+    AxisDiag[i].ErrorID := 0;
+    AxisDiag[i].eSource := E_ErrorSource.None;
+
+
+    IF fbPower[i].Error THEN
+
+        AxisDiag[i].bError := TRUE;
+        AxisDiag[i].ErrorID := fbPower[i].ErrorID;
+        AxisDiag[i].eSource := E_ErrorSource.Power;
+
+
+    ELSIF fbReset[i].Error THEN
+
+        AxisDiag[i].bError := TRUE;
+        AxisDiag[i].ErrorID := fbReset[i].ErrorID;
+        AxisDiag[i].eSource := E_ErrorSource.Reset;
+
+
+    ELSIF fbMoveAbs[i].Error THEN
+
+        AxisDiag[i].bError := TRUE;
+        AxisDiag[i].ErrorID := fbMoveAbs[i].ErrorID;
+        AxisDiag[i].eSource := E_ErrorSource.MoveAbsolute;
+
+    END_IF
+
+
+    // First detected error becomes global diagnostic
+    IF AxisDiag[i].bError AND ErrorAxis = 0 THEN
+
+        ErrorAxis := i;
+        ErrorID := AxisDiag[i].ErrorID;
+		
+    END_IF
+
+END_FOR
+
+// Error description
+// --------------------------------------------------------
+
+IF ErrorID <> PreviousErrorID THEN
+
+    PreviousErrorID := ErrorID;
+
+    IF ErrorID <> 0 THEN
+        errDesc := ErrorCodeDescription(ErrorID);
+    ELSE
+        errDesc := '';
+    END_IF
+
+END_IF]]></ST>
+    </Implementation>
+  </POU>
+</TcPlcObject>

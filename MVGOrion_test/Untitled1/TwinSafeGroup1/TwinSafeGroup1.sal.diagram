@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<safetyApplicationLanguageDiagram Crc="1622386189" dslVersion="1.5.0.0" Id="c1006714-254e-4bc2-bee1-6691f8ea2ce0" absoluteBounds="0, 0, 21.5, 8.5" name="TwinSAFE">
+  <safetyApplicationMoniker name="/" />
+  <nestedChildShapes>
+    <networkSwimLane Id="cfd1f5ff-7832-4843-8034-c6f6b6e0177a" absoluteBounds="0, 0, 21.5, 7.825">
+      <networkMoniker name="//Network1" />
+      <nestedChildShapes>
+        <fBDecoupleShape Id="432b6c2f-00ed-43da-bfb4-b2493745fd69" absoluteBounds="7, 3.5, 2.75, 3.25">
+          <fBDecoupleMoniker name="//Network1/FBDecouple1" />
+          <relativeChildShapes>
+            <inPortShape Id="b8f2842d-46d9-4738-82e4-3007d1a134c2" absoluteBounds="6.92, 4.5150000000000006, 0.15, 0.15">
+              <inPortMoniker name="//Network1/FBDecouple1/DecIn1" />
+              <relativeChildShapes />
+            </inPortShape>
+            <inPortShape Id="cdebf021-164d-429b-9521-beda0daa4048" absoluteBounds="6.92, 4.785, 0.15, 0.15">
+              <inPortMoniker name="//Network1/FBDecouple1/DecIn2" />
+              <relativeChildShapes />
+            </inPortShape>
+            <inPortShape Id="da5a5091-7a6e-47ab-8cca-b55cf164dc47" absoluteBounds="6.92, 5.055, 0.15, 0.15">
+              <inPortMoniker name="//Network1/FBDecouple1/DecIn3" />
+              <relativeChildShapes />
+            </inPortShape>
+            <inPortShape Id="d494b720-19b1-489c-b4aa-eaa87b07c3e3" absoluteBounds="6.92, 5.325, 0.15, 0.15">
+              <inPortMoniker name="//Network1/FBDecouple1/DecIn4" />
+              <relativeChildShapes />
+            </inPortShape>
+            <inPortShape Id="4b5f0196-54d1-445d-88f2-f763138ae3f8" absoluteBounds="6.92, 5.5950000000000006, 0.15, 0.15">
+              <inPortMoniker name="//Network1/FBDecouple1/DecIn5" />
+              <relativeChildShapes />
+            </inPortShape>
+            <inPortShape Id="e37ce461-5900-48a4-800b-908888fcb50e" absoluteBounds="6.92, 5.865, 0.15, 0.15">
+              <inPortMoniker name="//Network1/FBDecouple1/DecIn6" />
+              <relativeChildShapes />
+            </inPortShape>
+            <inPortShape Id="c89c5cea-6eda-46db-8abe-15dcdb1ef336" absoluteBounds="6.92, 6.135, 0.15, 0.15">
+              <inPortMoniker name="//Network1/FBDecouple1/DecIn7" />
+              <relativeChildShapes />
+            </inPortShape>
+            <inPortShape Id="dec0fd4c-b8cb-4fd6-b6aa-f6de5f96668a" absoluteBounds="6.92, 6.405, 0.15, 0.15">
+              <inPortMoniker name="//Network1/FBDecouple1/DecIn8" />
+              <relativeChildShapes />
+            </inPortShape>
+            <outPortShape Id="d30257c9-8381-4ea7-b159-4af82b7543aa" absoluteBounds="9.65, 4.5150000000000006, 0.15, 0.15">
+              <outPortMoniker name="//Network1/FBDecouple1/DecOut1" />
+              <relativeChildShapes />
+            </outPortShape>
+            <outPortShape Id="a6998332-afbf-43c5-bc71-808a899acdd6" absoluteBounds="9.65, 4.785, 0.15, 0.15">
+              <outPortMoniker name="//Network1/FBDecouple1/DecOut2" />
+              <relativeChildShapes />
+            </outPortShape>
+            <outPortShape Id="5746e62a-ade0-4b1b-8316-07cd614df35c" absoluteBounds="9.65, 5.055, 0.15, 0.15">
+              <outPortMoniker name="//Network1/FBDecouple1/DecOut3" />
+              <relativeChildShapes />
+            </outPortShape>
+            <outPortShape Id="806ace91-ae6e-4b49-9253-4cd138288cd2" absoluteBounds="9.65, 5.325, 0.15, 0.15">
+              <outPortMoniker name="//Network1/FBDecouple1/DecOut4" />
+              <relativeChildShapes />
+            </outPortShape>
+            <outPortShape Id="07087e87-7f99-4a7b-a9b4-27e2a2da0ace" absoluteBounds="9.65, 5.5950000000000006, 0.15, 0.15">
+              <outPortMoniker name="//Network1/FBDecouple1/DecOut5" />
+              <relativeChildShapes />
+            </outPortShape>
+            <outPortShape Id="53dedbbe-1e1c-459c-996e-4bdd060d28a8" absoluteBounds="9.65, 5.865, 0.15, 0.15">
+              <outPortMoniker name="//Network1/FBDecouple1/DecOut6" />
+              <relativeChildShapes />
+            </outPortShape>
+            <outPortShape Id="fcc849a6-1191-4c44-b46c-1686d5f11b7a" absoluteBounds="9.65, 6.135, 0.15, 0.15">
+              <outPortMoniker name="//Network1/FBDecouple1/DecOut7" />
+              <relativeChildShapes />
+            </outPortShape>
+            <outPortShape Id="85e574c5-603a-4544-a1ad-ec97a05520ef" absoluteBounds="9.65, 6.405, 0.15, 0.15">
+              <outPortMoniker name="//Network1/FBDecouple1/DecOut8" />
+              <relativeChildShapes />
+            </outPortShape>
+          </relativeChildShapes>
+        </fBDecoupleShape>
+      </nestedChildShapes>
+    </networkSwimLane>
+  </nestedChildShapes>
+</safetyApplicationLanguageDiagram>

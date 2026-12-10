@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Name>Drive Manager 2</Name>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{1765b37f-2ef9-49ee-8282-c5c20f3a7f88}</ProjectGuid>
+    <TcPath>..\MVGOrion_test\MVGOrion_test.tsproj</TcPath>
+    <AssemblyName>DemoStation2Axis</AssemblyName>
+    <RootNamespace>DemoStation2Axis</RootNamespace>
+    <SaveDriveDataAsFiles>False</SaveDriveDataAsFiles>
+  </PropertyGroup>
+  <ItemGroup>
+    <Content Include="Box 7 %28AMI8000-0100%29.tcdmdrv">
+      <SubType>Content</SubType>
+      <IoItemPathName>TIID^Device 1 (EtherCAT)^Box 7 (AMI8000-0100)</IoItemPathName>
+    </Content>
+    <Content Include="Box 8 %28AMI8000-0100%29.tcdmdrv">
+      <SubType>Content</SubType>
+      <IoItemPathName>TIID^Device 1 (EtherCAT)^Box 8 (AMI8000-0100)</IoItemPathName>
+    </Content>
+  </ItemGroup>
+</Project>

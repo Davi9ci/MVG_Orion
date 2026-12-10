@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4026.19">
+  <DUT Name="ST_AxisDiagnostic" Id="{9906e800-fba8-42e5-85a0-91428fd5e9d9}">
+    <Declaration><![CDATA[TYPE ST_AxisDiagnostic :
+STRUCT
+
+    bError      : BOOL;
+    ErrorID     : UDINT;
+    eSource     : E_ErrorSource;
+
+END_STRUCT
+END_TYPE]]></Declaration>
+  </DUT>
+</TcPlcObject>
