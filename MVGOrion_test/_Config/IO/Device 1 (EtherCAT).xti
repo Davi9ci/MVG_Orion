@@ -44,8 +44,6 @@
 				<Link VarA="Term 1 (EK1200)^Term 3 (EL6900)^ConnectionOutputs^Message_4 RxPDO" VarB="Box 7 (AMI8000-0100)^Module 1 (SAFETY)^SAFETY FSoE Connection 1 Send Message^FSOE"/>
 				<Link VarA="Term 1 (EK1200)^Term 3 (EL6900)^ConnectionOutputs^Message_5 RxPDO" VarB="Box 8 (AMI8000-0100)^Module 1 (SAFETY)^SAFETY FSoE Connection 1 Send Message^FSOE"/>
 				<Link VarA="Term 1 (EK1200)^Term 3 (EL6900)^ConnectionOutputs^Message_7 RxPDO" VarB="Term 1 (EK1200)^Term 2 (EL1904)^Module 1 (FSOES)^TxPDO^FSOE"/>
-				<Link VarA="Term 1 (EK1200)^Term 3 (EL6900)^StandardOutputs^Standard In Var 10" VarB="Term 1 (EK1200)^Term 4 (EL1004)^Channel 1^Input"/>
-				<Link VarA="Term 1 (EK1200)^Term 4 (EL1004)^Channel 1^Input" VarB="Term 1 (EK1200)^Term 3 (EL6900)^StandardOutputs^Standard In Var 10"/>
 			</OwnerB>
 		</OwnerA>
 	</Mappings>

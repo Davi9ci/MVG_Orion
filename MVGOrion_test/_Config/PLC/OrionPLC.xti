@@ -992,7 +992,7 @@ External Setpoint Generation:
 		</DataType>
 	</DataTypes>
 	<Project GUID="{71E5A064-380E-4FF2-A4E0-F7A53425DFA0}" Name="OrionPLC" PrjFilePath="..\..\OrionPLC\OrionPLC.plcproj" TmcFilePath="..\..\OrionPLC\OrionPLC.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="OrionPLC\OrionPLC.tmc" TmcHash="{62B72DD7-257F-EC64-BC34-9E27D76B2261}">
+		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="OrionPLC\OrionPLC.tmc" TmcHash="{DCC98A94-D472-F998-9CD4-08BB0D41C129}">
 			<Name>OrionPLC Instance</Name>
 			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 			<Vars VarGrpType="1">
@@ -1017,6 +1017,22 @@ External Setpoint Generation:
 					<Name>MAIN.bRLS</Name>
 					<Type GUID="{3D778266-9CB6-A2BC-B908-FC747FC8D738}">ARRAY [1..2] OF BOOL</Type>
 				</Var>
+				<Var>
+					<Name>GVL_IO.bDi1</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>GVL_IO.bD21</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>GVL_IO.bD31</Name>
+					<Type>BOOL</Type>
+				</Var>
+				<Var>
+					<Name>GVL_IO.bD41</Name>
+					<Type>BOOL</Type>
+				</Var>
 			</Vars>
 			<Vars VarGrpType="2" AreaNo="1">
 				<Name>PlcTask Outputs</Name>
@@ -1026,11 +1042,11 @@ External Setpoint Generation:
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
-					<Name>MAIN.bAck</Name>
+					<Name>MAIN.bAckMotors</Name>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
-					<Name>MAIN.bAckMotors</Name>
+					<Name>MAIN.bAck</Name>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
@@ -1069,6 +1085,12 @@ External Setpoint Generation:
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1200)^Term 3 (EL6900)">
 				<Link VarA="PlcTask Outputs^MAIN.bAck" VarB="StandardOutputs^Standard In Var 1" Size="1"/>
 				<Link VarA="PlcTask Outputs^MAIN.bRun" VarB="StandardOutputs^Standard In Var 2" Size="1"/>
+			</OwnerB>
+			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1200)^Term 4 (EL1004)">
+				<Link VarA="PlcTask Inputs^GVL_IO.bD21" VarB="Channel 2^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_IO.bD31" VarB="Channel 3^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_IO.bD41" VarB="Channel 4^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_IO.bDi1" VarB="Channel 1^Input" Size="1"/>
 			</OwnerB>
 			<OwnerB Name="TINC^NC-Task 1 SAF^Axes^Axis 1">
 				<Link VarA="PlcTask Inputs^MAIN.Axis[1].NcToPlc" VarB="Outputs^ToPlc"/>
