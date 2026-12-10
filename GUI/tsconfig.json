@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json.schemastore.org/tsconfig",
+  "compileOnSave": true,
+  "compilerOptions": {
+    "module": "ES2022",
+    "target": "ES2022",
+    "skipLibCheck": true,
+    "lib": [
+      "DOM",
+      "DOM.Iterable",
+      "ES2023"
+    ],
+    "paths": {
+      "Beckhoff.TwinCAT.HMI.Framework/*": [
+        "./../packages/Beckhoff.TwinCAT.HMI.Framework.14.9.48/runtimes/native1.12-tchmi/*"
+      ],
+      "Beckhoff.TwinCAT.HMI.Framework": [
+        "./../packages/Beckhoff.TwinCAT.HMI.Framework.14.9.48/runtimes/native1.12-tchmi/index.esm.d.ts"
+      ],
+      "Beckhoff.TwinCAT.HMI.Controls/*": [
+        "./../packages/Beckhoff.TwinCAT.HMI.Controls.14.11.27/runtimes/native1.12-tchmi/*"
+      ],
+      "Beckhoff.TwinCAT.HMI.Controls": [
+        "./../packages/Beckhoff.TwinCAT.HMI.Controls.14.11.27/runtimes/native1.12-tchmi/index.esm.d.ts"
+      ]
+    },
+    "types": [],
+    "declaration": true,
+    "sourceMap": true,
+    "noEmitOnError": true,
+    "noImplicitAny": false,
+    "noImplicitThis": true,
+    "strictNullChecks": true,
+    "noImplicitReturns": true,
+    "strictFunctionTypes": false,
+    "alwaysStrict": true
+  },
+  "exclude": [
+    "bin/"
+  ],
+  "include": [
+    "../packages/Beckhoff.TwinCAT.HMI.Framework.14.9.48/runtimes/native1.12-tchmi/TcHmi.d.ts"
+  ]
+}
