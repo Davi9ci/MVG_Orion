@@ -9,7 +9,8 @@ TYPE E_ErrorSource :
     None,
     Power,
     Reset,
-    MoveAbsolute
+    MoveAbsolute,
+    Halt
 );
 END_TYPE]]></Declaration>
   </DUT>
