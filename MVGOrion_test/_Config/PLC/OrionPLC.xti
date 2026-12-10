@@ -992,7 +992,7 @@ External Setpoint Generation:
 		</DataType>
 	</DataTypes>
 	<Project GUID="{71E5A064-380E-4FF2-A4E0-F7A53425DFA0}" Name="OrionPLC" PrjFilePath="..\..\OrionPLC\OrionPLC.plcproj" TmcFilePath="..\..\OrionPLC\OrionPLC.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="OrionPLC\OrionPLC.tmc" TmcHash="{5BA924A5-4477-60A2-D357-B3AA170B0270}">
+		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="OrionPLC\OrionPLC.tmc" TmcHash="{62B72DD7-257F-EC64-BC34-9E27D76B2261}">
 			<Name>OrionPLC Instance</Name>
 			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 			<Vars VarGrpType="1">

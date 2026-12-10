@@ -86,18 +86,10 @@ FOR i := 1 TO cNumAxes DO
 
 END_FOR
 
-//Set Position Offset - Saved in the drive
-//fbSetPosOffset(
-//	Axis:= Axis[iOffsetAxis],
-//	Execute:= bSetOffset , 
-//	Position:= 0 , 
-//	Relative:= , 
-//	Feedback:= ePositionOffsetFeedback1 , 
-//	Memory:= ePositionOffsetMemory_Drive);
-	
 // MOVE ABSOLUTE
 // Evaluate all halt commands before issuing any move command.
 bHaltBusy := FALSE;
+
 FOR i := 1 TO cNumAxes DO
     fbHalt[i](
         Axis       := Axis[i],
