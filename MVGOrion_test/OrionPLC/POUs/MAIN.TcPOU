@@ -33,13 +33,16 @@ VAR
     // Manual commands, changed from online mode
     bReset			: BOOL;
     bEnableAll		: BOOL;
-    bMoveAbs		: BOOL;
-    bHalt           : BOOL;
+    bHalt           : BOOL; // Manual halt override
     bHaltBusy       : BOOL;
-    bMoveNeedsRelease : BOOL;
-	bMoveAbsExecute	: BOOL;
-
-    TargetPos :  LREAL;
+    bMoveBusy       : BOOL;
+    bRequestHalt    : BOOL;
+    bMoveAbsExecute : BOOL;
+    bSwitchesArmed  : BOOL;
+    nSwitchCommand  : USINT;
+    nActiveTarget   : USINT; // 0 = idle, 1 = 5000, 2 = zero
+    nRequestedTarget : USINT;
+    TargetPos       : LREAL;
     TargetVel :  LREAL;
 	
 
@@ -86,42 +89,60 @@ FOR i := 1 TO cNumAxes DO
 
 END_FOR
 
-// MOVE ABSOLUTE
-// Evaluate all halt commands before issuing any move command.
-bHaltBusy := FALSE;
+// Shared selector: DI1 is bit 0, DI2 is bit 1. DI3 and DI4 are spare.
+nSwitchCommand := BOOL_TO_USINT(GVL_IO.bDi1) + 2 * BOOL_TO_USINT(GVL_IO.bD21);
+CASE nSwitchCommand OF
+    0:    nRequestedTarget := 0; // Halt
+    1:    nRequestedTarget := 1; // Move to 5000
+    2, 3: nRequestedTarget := 2; // Move negative / return to zero
+END_CASE
 
+// A held selector must pass through 00 after power-up or manual halt.
+IF NOT bAllAxesPowered OR bHalt THEN
+    bSwitchesArmed := FALSE;
+ELSIF nSwitchCommand = 0 THEN
+    bSwitchesArmed := TRUE;
+END_IF
+
+// Stop an unfinished move before reusing its FB for another target.
+bRequestHalt := bHalt OR NOT bSwitchesArmed OR (nRequestedTarget = 0)
+                OR (bMoveBusy AND (nRequestedTarget <> nActiveTarget));
+bHaltBusy := FALSE;
 FOR i := 1 TO cNumAxes DO
     fbHalt[i](
         Axis       := Axis[i],
-        Execute    := bHalt,
+        Execute    := bRequestHalt AND fbPower[i].Status,
         BufferMode := MC_Aborting
     );
     bHaltBusy := bHaltBusy OR fbHalt[i].Busy;
 END_FOR
 
-// Discard a Move press made while Halt is requested or still braking.
-IF bHalt OR bHaltBusy THEN
-    bMoveNeedsRelease := bMoveAbs;
-ELSIF NOT bMoveAbs THEN
-    bMoveNeedsRelease := FALSE;
+// Issue one rising edge per target, with a low scan between commands.
+IF bRequestHalt OR bHaltBusy THEN
+    bMoveAbsExecute := FALSE;
+    nActiveTarget := 0;
+ELSIF bMoveAbsExecute THEN
+    bMoveAbsExecute := FALSE;
+ELSIF nRequestedTarget <> nActiveTarget THEN
+    nActiveTarget := nRequestedTarget;
+    IF nActiveTarget = 1 THEN
+        TargetPos := 5000.0;
+    ELSE
+        TargetPos := 0.0;
+    END_IF
+    bMoveAbsExecute := TRUE;
 END_IF
-bMoveAbsExecute := bMoveAbs AND bAllAxesPowered AND NOT bHalt
-                   AND NOT bHaltBusy AND NOT bMoveNeedsRelease;
 
-//Move all axes
+bMoveBusy := FALSE;
 FOR i := 1 TO cNumAxes DO
-
-	fbMoveAbs[i](
-		Axis         := Axis[i],
-		Execute      := bMoveAbsExecute,
-		Position     := TargetPos,
-		Velocity     := TargetVel,
-		Acceleration := ,
-		Deceleration := ,
-		Jerk         := ,
-		BufferMode   := MC_Aborting
-	);
-	
+    fbMoveAbs[i](
+        Axis       := Axis[i],
+        Execute    := bMoveAbsExecute,
+        Position   := TargetPos,
+        Velocity   := TargetVel,
+        BufferMode := MC_Aborting
+    );
+    bMoveBusy := bMoveBusy OR fbMoveAbs[i].Busy;
 END_FOR
 
 // Axis diagnostics
