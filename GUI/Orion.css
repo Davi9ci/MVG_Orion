@@ -1,0 +1,64 @@
+#Desktop.tchmi-class-orion-desktop,
+#Desktop .tchmi-class-orion-canvas {
+    background: #10151b !important;
+}
+#Desktop .tchmi-class-orion-header {
+    background: #151c24 !important;
+    border-bottom: 1px solid #2a3540;
+    min-width: 750px;
+}
+#Desktop #OrionConsole { overflow: auto !important; }
+#Desktop #OrionCanvas { min-width: 800px; }
+
+#Desktop .tchmi-class-orion-card {
+    background: #18212a !important;
+    border: 1px solid #2b3946;
+    border-radius: 12px;
+}
+#Desktop .tchmi-textblock-template-text-container,
+#Desktop .tchmi-button-template-content-text {
+    font-family: "Segoe UI", sans-serif !important;
+}
+#Desktop :is(.tchmi-class-orion-heading,.tchmi-class-orion-title,.tchmi-class-orion-value,.tchmi-class-orion-position,.tchmi-class-orion-state) .tchmi-textblock-template-text-container {
+    color: #eaf1f7 !important;
+    font-weight: 600 !important;
+}
+#Desktop .tchmi-class-orion-heading .tchmi-textblock-template-text-container { font-size: 37px !important; }
+#Desktop .tchmi-class-orion-title .tchmi-textblock-template-text-container { font-size: 19px !important; }
+#Desktop .tchmi-class-orion-position .tchmi-textblock-template-text-container { font-size: 25px !important; }
+#Desktop .tchmi-class-orion-brand .tchmi-textblock-template-text-container {
+    color: #8aedd8 !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    letter-spacing: .08em;
+}
+#Desktop :is(.tchmi-class-orion-label,.tchmi-class-orion-help,.tchmi-class-orion-link,.tchmi-class-orion-message) .tchmi-textblock-template-text-container {
+    color: #b3c1ce !important;
+}
+#Desktop :is(.tchmi-class-orion-help,.tchmi-class-orion-message) .tchmi-textblock-template-text-container { font-size: 13px !important; }
+#Desktop [data-state="live"] .tchmi-textblock-template-text-container { color: #8aedd8 !important; }
+#Desktop :is([data-state="fault"],[data-state="error"],[data-state="warn"],[data-state="partial"]) .tchmi-textblock-template-text-container {
+    color: #ffc8aa !important;
+}
+#Desktop .tchmi-class-orion-button .tchmi-button-template {
+    background: #222e39 !important;
+    border: 1px solid #405261 !important;
+    border-radius: 7px;
+    box-shadow: none !important;
+}
+#Desktop .tchmi-class-orion-button .tchmi-button-template-content-text { color: #eaf1f7 !important; }
+#Desktop .tchmi-class-orion-button.tchmi-class-orion-nav .tchmi-button-template { background: transparent !important; border-color: transparent !important; }
+#Desktop .tchmi-class-orion-nav[data-state="selected"] .tchmi-button-template,
+#Desktop .tchmi-class-orion-button:hover .tchmi-button-template { background: #304351 !important; }
+#Desktop .tchmi-class-orion-button.tchmi-class-orion-primary .tchmi-button-template { background: #8aedd8 !important; border-color: #8aedd8 !important; }
+#Desktop .tchmi-class-orion-button.tchmi-class-orion-primary .tchmi-button-template-content-text { color: #102722 !important; }
+#Desktop .tchmi-class-orion-button.tchmi-class-orion-halt .tchmi-button-template { background: #392922 !important; border-color: #9b6b59 !important; }
+#Desktop .tchmi-class-orion-button.tchmi-class-orion-halt .tchmi-button-template-content-text { color: #ffc8aa !important; }
+#Desktop .tchmi-class-orion-input input { color: #eaf1f7 !important; background: #111922 !important; }
+#Desktop .tchmi-class-orion-input input::placeholder { color: #aebdcc !important; }
+
+#Desktop .tchmi-class-orion-button {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 7px;
+}

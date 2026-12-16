@@ -503,6 +503,8 @@
     <Content Include="Pages\LoginPage.html">
       <SubType>Content</SubType>
     </Content>
+    <Content Include="Orion.css" />
+    <Content Include="Orion.js" />
     <Content Include="Desktop.view">
       <SubType>Content</SubType>
       <Visible>true</Visible>

@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<TcSmItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4024.68" ClassName="CNestedPlcProjDef">
+<TcSmItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.beckhoff.com/schemas/2012/07/TcSmProject" TcSmVersion="1.0" TcVersion="3.1.4024.79" ClassName="CNestedPlcProjDef">
 	<DataTypes>
 		<DataType>
 			<Name GUID="{3D778266-9CB6-A2BC-B908-FC747FC8D738}" IecBaseType="true" AutoDeleteType="true">ARRAY [1..2] OF BOOL</Name>
@@ -992,17 +992,20 @@ External Setpoint Generation:
 		</DataType>
 	</DataTypes>
 	<Project GUID="{71E5A064-380E-4FF2-A4E0-F7A53425DFA0}" Name="OrionPLC" PrjFilePath="..\..\OrionPLC\OrionPLC.plcproj" TmcFilePath="..\..\OrionPLC\OrionPLC.tmc" ReloadTmc="true" AmsPort="851" FileArchiveSettings="#x000e" SymbolicMapping="true">
-		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="OrionPLC\OrionPLC.tmc" TmcHash="{DCC98A94-D472-F998-9CD4-08BB0D41C129}">
+		<Instance Id="#x08502000" TcSmClass="TComPlcObjDef" KeepUnrestoredLinks="2" TmcPath="OrionPLC\OrionPLC.tmc" TmcHash="{8BF34E63-3DE9-717E-1AFB-09A8509C638F}">
 			<Name>OrionPLC Instance</Name>
 			<CLSID ClassFactory="TcPlc30">{08500001-0000-0000-F000-000000000064}</CLSID>
 			<Vars VarGrpType="1">
 				<Name>PlcTask Inputs</Name>
 				<Var>
 					<Name>MAIN.bFLS</Name>
-					<Comment><![CDATA[fbSetPosOffset	: FB_SetPositionOffset;	
- Physical digital inputs — map each element to its sensor
+					<Comment><![CDATA[ Physical digital inputs — map each element to its sensor
  Assumption: TRUE = Limit reached 
              FALSE = Circuit healthy / limit not reached]]></Comment>
+					<Type GUID="{3D778266-9CB6-A2BC-B908-FC747FC8D738}">ARRAY [1..2] OF BOOL</Type>
+				</Var>
+				<Var>
+					<Name>MAIN.bRLS</Name>
 					<Type GUID="{3D778266-9CB6-A2BC-B908-FC747FC8D738}">ARRAY [1..2] OF BOOL</Type>
 				</Var>
 				<Var>
@@ -1014,23 +1017,11 @@ External Setpoint Generation:
 					<Type GUID="{25521FAA-EA5F-4C7F-8864-BBCCDACD2E98}" Namespace="MC">NCTOPLC_AXIS_REF</Type>
 				</Var>
 				<Var>
-					<Name>MAIN.bRLS</Name>
-					<Type GUID="{3D778266-9CB6-A2BC-B908-FC747FC8D738}">ARRAY [1..2] OF BOOL</Type>
-				</Var>
-				<Var>
 					<Name>GVL_IO.bDi1</Name>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
-					<Name>GVL_IO.bD21</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>GVL_IO.bD31</Name>
-					<Type>BOOL</Type>
-				</Var>
-				<Var>
-					<Name>GVL_IO.bD41</Name>
+					<Name>GVL_IO.bDi2</Name>
 					<Type>BOOL</Type>
 				</Var>
 			</Vars>
@@ -1042,11 +1033,11 @@ External Setpoint Generation:
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
-					<Name>MAIN.bAckMotors</Name>
+					<Name>MAIN.bAck</Name>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
-					<Name>MAIN.bAck</Name>
+					<Name>MAIN.bAckMotors</Name>
 					<Type>BOOL</Type>
 				</Var>
 				<Var>
@@ -1087,10 +1078,8 @@ External Setpoint Generation:
 				<Link VarA="PlcTask Outputs^MAIN.bRun" VarB="StandardOutputs^Standard In Var 2" Size="1"/>
 			</OwnerB>
 			<OwnerB Name="TIID^Device 1 (EtherCAT)^Term 1 (EK1200)^Term 4 (EL1004)">
-				<Link VarA="PlcTask Inputs^GVL_IO.bD21" VarB="Channel 2^Input" Size="1"/>
-				<Link VarA="PlcTask Inputs^GVL_IO.bD31" VarB="Channel 3^Input" Size="1"/>
-				<Link VarA="PlcTask Inputs^GVL_IO.bD41" VarB="Channel 4^Input" Size="1"/>
 				<Link VarA="PlcTask Inputs^GVL_IO.bDi1" VarB="Channel 1^Input" Size="1"/>
+				<Link VarA="PlcTask Inputs^GVL_IO.bDi2" VarB="Channel 2^Input" Size="1"/>
 			</OwnerB>
 			<OwnerB Name="TINC^NC-Task 1 SAF^Axes^Axis 1">
 				<Link VarA="PlcTask Inputs^MAIN.Axis[1].NcToPlc" VarB="Outputs^ToPlc"/>

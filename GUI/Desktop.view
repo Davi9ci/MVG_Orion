@@ -1,204 +1,319 @@
-<div id="Desktop" data-tchmi-type="TcHmi.Controls.System.TcHmiView" data-tchmi-top="0" data-tchmi-left="0" data-tchmi-width-unit="px" data-tchmi-width="1280" data-tchmi-height-unit="px" data-tchmi-height="960" data-tchmi-background-image-width-unit="%" data-tchmi-background-image-height-unit="%" data-tchmi-background-image-width="100" data-tchmi-background-image-height="100"><div id="Accordion_Navigation_Left" data-tchmi-type="TcHmi.Controls.BaseTemplate.TcHmiAccordionNavigation" data-tchmi-width="320" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-bottom="0" data-tchmi-target-region="%ctrl%Region_Center%/ctrl%" data-tchmi-show-back-button="true">
-
-<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">[
-"divider",
-"divider-left"
-]
-</script><script data-tchmi-target-attribute="data-tchmi-navigation-items" type="application/json">[
-{
- "id": "Main",
- "name": "%l%L_Main%/l%",
- "content": "Pages/Main.content",
- "icon": "%tr%TR_Icon_Main_normal%/tr%",
- "iconActive": "%tr%TR_Icon_Main_active%/tr%",
- "iconPressed": "%tr%TR_Icon_Main_pressed%/tr%"},
-{
- "id": "Diagnostics",
- "name": "%l%L_Diagnostics%/l%",
- "content": "Pages/Diagnostics.content",
- "icon": "%tr%TR_Icon_Diagnostics_normal%/tr%",
- "iconActive": "%tr%TR_Icon_Diagnostics_active%/tr%",
- "iconPressed": "%tr%TR_Icon_Diagnostics_pressed%/tr%"},
-{
- "id": "Settings",
- "name": "%l%L_Settings%/l%",
- "content": "Pages/Settings.content",
- "icon": "%tr%TR_Icon_Settings_normal%/tr%",
- "iconActive": "%tr%TR_Icon_Settings_active%/tr%",
- "iconPressed": "%tr%TR_Icon_Settings_pressed%/tr%"},
-{
- "id": "Page",
- "name": "%l%L_Page%/l%",
- "content": "Pages/Page.content",
- "icon": "%tr%TR_Icon_Page_normal%/tr%",
- "iconActive": "%tr%TR_Icon_Page_active%/tr%",
- "iconPressed": "%tr%TR_Icon_Page_pressed%/tr%"}
-]</script></div><div id="Header_Top" data-tchmi-type="TcHmi.Controls.BaseTemplate.TcHmiHeader" data-tchmi-height="80" data-tchmi-left="%ctrl%Accordion_Navigation_Left::Width%/ctrl%" data-tchmi-top="0" data-tchmi-right="0">
-
-<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">[
-"divider",
-"divider-top"
-]
-</script><script data-tchmi-target-attribute="data-tchmi-header-items" type="application/json">[
-                {
-                    "itemType": "Image",
-                    "priority": "2",
-                    "itemAlign": "Left",
-                    "prefWidth": 288.0,
-                    "prefWidthUnit": "px",
-                    "prefHeight": 95.0,
-                    "prefHeightUnit": "px",
-                    "minWidth": 128.0,
-                    "minWidthUnit": "px",
-                    "classList": [],
-                    "accessRights": [],
-                    "image": "Images/Beckhoff_Logo.svg",
-                    "altText": "Beckhoff",
-                    "targetRegion": "%ctrl%Region_Center%/ctrl%",
-                    "targetContent": "Pages/Main.content"
-                },
-                {
-                    "itemType": "Text",
-                    "priority": "1",
-                    "itemAlign": "Left",
-                    "prefWidth": 288.0,
-                    "prefWidthUnit": "px",
-                    "prefHeight": 95.0,
-                    "prefHeightUnit": "px",
-                    "minWidth": 128.0,
-                    "minWidthUnit": "px",
-                    "classList": [],
-                    "accessRights": [],
-                    "text": "GUI"
-                },
-                {
-                    "itemType": "EventLine",
-                    "priority": "5",
-                    "itemAlign": "Right",
-                    "prefWidth": 800.0,
-                    "prefWidthUnit": "px",
-                    "prefHeight": 48.0,
-                    "prefHeightUnit": "px",
-                    "minWidth": 288.0,
-                    "minWidthUnit": "px",
-                    "classList": [],
-                    "accessRights": [],
-                    "messageFormat": [
-                        {
-                            "name": "timeRaised"
-                        },
-                        {
-                            "text": " | "
-                        },
-                        {
-                            "name": "domain"
-                        },
-                        {
-                            "text": " | "
-                        },
-                        {
-                            "name": "text"
-                        }
-                    ],
-                    "filter": [
-                        {
-                            "path": "domain",
-                            "comparator": "==",
-                            "value": "TcHmiEventLogger"
-                        },
-                        {
-                            "logic": "OR"
-                        },
-                        {
-                            "path": "domain",
-                            "comparator": "==",
-                            "value": "TcHmiAlarm"
-                        }
-                    ]
-                },
-                {
-                    "itemType": "AdsState",
-                    "priority": "3",
-                    "itemAlign": "Right",
-                    "prefWidth": 160.0,
-                    "prefWidthUnit": "px",
-                    "prefHeight": 48.0,
-                    "prefHeightUnit": "px",
-                    "minWidth": 48.0,
-                    "minWidthUnit": "px",
-                    "classList": [],
-                    "accessRights": [],
-                    "adsRuntime": "TcSysService",
-                    "iconWidth": 48,
-                    "iconWidthUnit": "px",
-                    "text": "TwinCAT",
-                    "textPosition": "Left",
-                    "serverInterval": 1000,
-                    "serverDomain": "ADS",
-                    "stateImages": {
-                        "Fallback": "%tr%TwinCAT_Fallback%/tr%",
-                        "Run": "%tr%TwinCAT_Run%/tr%",
-                        "Stop": "%tr%TwinCAT_Stop%/tr%",
-                        "Config": "%tr%TwinCAT_Config%/tr%",
-                        "Exception": "%tr%TwinCAT_Exception%/tr%"
-                    }
-                },
-                {
-                    "itemType": "AdsState",
-                    "priority": "3",
-                    "itemAlign": "Right",
-                    "prefWidth": 160.0,
-                    "prefWidthUnit": "px",
-                    "prefHeight": 48.0,
-                    "prefHeightUnit": "px",
-                    "minWidth": 48.0,
-                    "minWidthUnit": "px",
-                    "classList": [],
-                    "accessRights": [],
-                    "adsRuntime": "PLC1",
-                    "iconWidth": 48,
-                    "iconWidthUnit": "px",
-                    "text": "PLC",
-                    "textPosition": "Left",
-                    "serverInterval": 1000,
-                    "serverDomain": "ADS",
-                    "stateImages": {
-                        "Fallback": "%tr%PLC_Fallback%/tr%",
-                        "Run": "%tr%PLC_Run%/tr%",
-                        "Stop": "%tr%PLC_Stop%/tr%",
-                        "Config": "%tr%PLC_Config%/tr%",
-                        "Exception": "%tr%PLC_Exception%/tr%"
-                    }
-                },
-                {
-                    "itemType": "UserManagement",
-                    "priority": "3",
-                    "itemAlign": "Right",
-                    "prefWidth": 288.0,
-                    "prefWidthUnit": "px",
-                    "prefHeight": 48.0,
-                    "prefHeightUnit": "px",
-                    "minWidth": 176.0,
-                    "minWidthUnit": "px",
-                    "classList": [],
-                    "accessRights": [],
-                    "allowLogout": true,
-                    "allowSwitchUser": false
-                },
-                {
-                    "itemType": "Time",
-                    "priority": "4",
-                    "itemAlign": "Right",
-                    "prefWidth": 128.0,
-                    "prefWidthUnit": "px",
-                    "prefHeight": 48.0,
-                    "prefHeightUnit": "px",
-                    "minWidth": 96.0,
-                    "minWidthUnit": "px",
-                    "classList": [],
-                    "accessRights": [],
-                    "timeDisplayLayout": "TimeDateMultiLine"
-                }
-            ]</script></div><div id="Region_Center" data-tchmi-type="TcHmi.Controls.System.TcHmiRegion" data-tchmi-left="%ctrl%Accordion_Navigation_Left::Width%/ctrl%" data-tchmi-top="%ctrl%Header_Top::Height%/ctrl%" data-tchmi-scrolling="Yes" data-tchmi-bottom="0" data-tchmi-right="0">
-
-<script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json"></script></div></div>
+<div id="Desktop" data-tchmi-type="TcHmi.Controls.System.TcHmiView" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-width="100" data-tchmi-width-unit="%" data-tchmi-height="100" data-tchmi-height-unit="%">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-desktop"]</script>
+<div id="OrionHeader" data-tchmi-type="TcHmi.Controls.System.TcHmiContainer" data-tchmi-top="0" data-tchmi-left="0" data-tchmi-right="0" data-tchmi-height="52">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-header"]</script>
+<div id="OrionBrand" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="22" data-tchmi-top="5" data-tchmi-width="140" data-tchmi-height="42" data-tchmi-text="MVG ORION" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-brand"]</script>
+</div>
+<div id="OrionOperationTab" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-left="170" data-tchmi-top="8" data-tchmi-width="102" data-tchmi-height="36" data-tchmi-text="Operation" data-tchmi-is-enabled="true">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-button","orion-nav"]</script>
+</div>
+<div id="OrionEthercatTab" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-left="280" data-tchmi-top="8" data-tchmi-width="96" data-tchmi-height="36" data-tchmi-text="EtherCAT" data-tchmi-is-enabled="true">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-button","orion-nav"]</script>
+</div>
+<div id="OrionSettingsTab" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-left="384" data-tchmi-top="8" data-tchmi-width="94" data-tchmi-height="36" data-tchmi-text="Settings" data-tchmi-is-enabled="true">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-button","orion-nav"]</script>
+</div>
+<div id="OrionLink" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-top="5" data-tchmi-right="105" data-tchmi-width="200" data-tchmi-height="42" data-tchmi-text="Connecting to PLC" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-link"]</script>
+</div>
+<div id="OrionLogout" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-right="12" data-tchmi-top="8" data-tchmi-width="82" data-tchmi-height="36" data-tchmi-text="Sign out" data-tchmi-is-enabled="true">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-button","orion-nav"]</script>
+</div>
+</div>
+<div id="OrionConsole" data-tchmi-type="TcHmi.Controls.System.TcHmiContainer" data-tchmi-left="0" data-tchmi-top="52" data-tchmi-right="0" data-tchmi-bottom="0">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-scroll"]</script>
+<div id="OrionCanvas" data-tchmi-type="TcHmi.Controls.System.TcHmiContainer" data-tchmi-left="0" data-tchmi-top="0" data-tchmi-right="0" data-tchmi-height="1006">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-canvas"]</script>
+<div id="OrionHeading" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="2" data-tchmi-left-unit="%" data-tchmi-top="8" data-tchmi-right="200" data-tchmi-height="52" data-tchmi-text="Motion console" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-heading"]</script>
+</div>
+<div id="OrionSubtitle" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="2" data-tchmi-left-unit="%" data-tchmi-top="61" data-tchmi-right="200" data-tchmi-height="27" data-tchmi-text="Two-axis station · CX-47C3B2" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="OrionState" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-right="2" data-tchmi-right-unit="%" data-tchmi-width="206" data-tchmi-top="17" data-tchmi-height="35" data-tchmi-text="Awaiting PLC data" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-state"]</script>
+</div>
+<div id="OrionMessage" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-right="2" data-tchmi-right-unit="%" data-tchmi-width="55" data-tchmi-width-unit="%" data-tchmi-top="53" data-tchmi-height="44" data-tchmi-text="" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right" data-tchmi-word-wrap="true">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-message"]</script>
+</div>
+<div id="OrionCardMotion" data-tchmi-type="TcHmi.Controls.System.TcHmiContainer" data-tchmi-left="2" data-tchmi-left-unit="%" data-tchmi-top="105" data-tchmi-width="47" data-tchmi-width-unit="%" data-tchmi-height="318">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-card"]</script>
+<div id="Orion_Motion_Title" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="10" data-tchmi-right="18" data-tchmi-height="30" data-tchmi-text="Motion control" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-title"]</script>
+</div>
+<div id="Orion_Motion_Label_48" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="48" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Drive enable command" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_bEnableAll" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="48" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Motion_Label_75" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="75" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Both axes powered" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_bAllAxesPowered" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="75" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Motion_Label_102" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="102" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Manual halt" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_bHalt" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="102" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Motion_Label_129" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="129" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Reset request" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_bReset" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="129" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="OrionPower" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-left="18" data-tchmi-top="163" data-tchmi-width="29" data-tchmi-width-unit="%" data-tchmi-height="34" data-tchmi-text="Enable drives" data-tchmi-is-enabled="false">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-button","orion-primary"]</script>
+</div>
+<div id="OrionHalt" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-left="35" data-tchmi-left-unit="%" data-tchmi-top="163" data-tchmi-width="28" data-tchmi-width-unit="%" data-tchmi-height="34" data-tchmi-text="Halt motion" data-tchmi-is-enabled="false">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-button","orion-halt"]</script>
+</div>
+<div id="OrionReset" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-left="66" data-tchmi-left-unit="%" data-tchmi-top="163" data-tchmi-width="30" data-tchmi-width-unit="%" data-tchmi-height="34" data-tchmi-text="Reset axis faults" data-tchmi-is-enabled="false">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-button",""]</script>
+</div>
+<div id="OrionVelocityLabel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="204" data-tchmi-right="90" data-tchmi-height="24" data-tchmi-text="Move velocity · axis units/s" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_TargetVel" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="70" data-tchmi-left-unit="%" data-tchmi-top="204" data-tchmi-right="18" data-tchmi-height="24" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="OrionVelocityInput" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiNumericInput" data-tchmi-left="18" data-tchmi-top="230" data-tchmi-right="111" data-tchmi-height="34" data-tchmi-min-value="0" data-tchmi-max-value="13076.923" data-tchmi-decimal-digits="3" data-tchmi-placeholder="Enter velocity" data-tchmi-is-enabled="true">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-input"]</script>
+</div>
+<div id="OrionVelocity" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiButton" data-tchmi-right="18" data-tchmi-top="230" data-tchmi-width="83" data-tchmi-height="34" data-tchmi-text="Apply" data-tchmi-is-enabled="false">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-button",""]</script>
+</div>
+<div id="OrionHint" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="272" data-tchmi-right="18" data-tchmi-height="34" data-tchmi-text="Waiting for PLC feedback." data-tchmi-text-vertical-alignment="Center" data-tchmi-word-wrap="true">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-help"]</script>
+</div>
+</div>
+<div id="OrionCardSelector" data-tchmi-type="TcHmi.Controls.System.TcHmiContainer" data-tchmi-left="51" data-tchmi-left-unit="%" data-tchmi-top="105" data-tchmi-width="47" data-tchmi-width-unit="%" data-tchmi-height="318">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-card"]</script>
+<div id="Orion_Selector_Title" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="10" data-tchmi-right="18" data-tchmi-height="30" data-tchmi-text="Physical selector" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-title"]</script>
+</div>
+<div id="Orion_Selector_Label_48" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="48" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Selector armed" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_bSwitchesArmed" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="48" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Selector_Label_75" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="75" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Selector off" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_bSelectorOff" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="75" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Selector_Label_102" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="102" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Requested position" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_RequestedPos" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="102" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Selector_Label_129" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="129" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Latched target" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_TargetPos" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="129" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Selector_Label_156" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="156" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Move in progress" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_bMoveBusy" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="156" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Selector_Label_183" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="183" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Halt requested" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_bRequestHalt" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="183" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Selector_Label_210" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="210" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Halt in progress" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_bHaltBusy" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="210" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="OrionSelectorHelp" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="260" data-tchmi-right="18" data-tchmi-height="40" data-tchmi-text="DI2 / DI1: 00 Halt · 01 Move to 5000 · 10 or 11 Move to 0" data-tchmi-text-vertical-alignment="Center" data-tchmi-word-wrap="true">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-help"]</script>
+</div>
+</div>
+<div id="OrionCardAxis1" data-tchmi-type="TcHmi.Controls.System.TcHmiContainer" data-tchmi-left="2" data-tchmi-left-unit="%" data-tchmi-top="439" data-tchmi-width="47" data-tchmi-width-unit="%" data-tchmi-height="300">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-card"]</script>
+<div id="Orion_Axis1_Title" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="10" data-tchmi-right="18" data-tchmi-height="30" data-tchmi-text="Axis 1" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-title"]</script>
+</div>
+<div id="Orion_Axis1_Position" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="48" data-tchmi-width="47" data-tchmi-width-unit="%" data-tchmi-height="31" data-tchmi-text="Actual position" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_Axis_1_NcToPlc_ActPos" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="50" data-tchmi-left-unit="%" data-tchmi-top="48" data-tchmi-right="18" data-tchmi-height="31" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value","orion-position"]</script>
+</div>
+<div id="Orion_Axis1_Label_83" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="83" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Actual velocity" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_Axis_1_NcToPlc_ActVelo" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="83" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Axis1_Label_110" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="110" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Drive powered" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_fbPower_1_Status" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="110" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Axis1_Label_137" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="137" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Forward limit input" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_bFLS_1" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="137" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Axis1_Label_164" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="164" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Reverse limit input" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_bRLS_1" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="164" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Axis1_Label_191" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="191" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Motion FB fault" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_AxisDiag_1_bError" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="191" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Axis1_Label_218" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="218" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Fault code / source" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_AxisDiag_1_ErrorID" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="57" data-tchmi-left-unit="%" data-tchmi-top="218" data-tchmi-width="19" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Plc_MAIN_AxisDiag_1_eSource" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="77" data-tchmi-left-unit="%" data-tchmi-top="218" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Axis1_Label_245" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="245" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="NC fault code" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_Axis_1_NcToPlc_ErrorCode" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="245" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+</div>
+<div id="OrionCardAxis2" data-tchmi-type="TcHmi.Controls.System.TcHmiContainer" data-tchmi-left="51" data-tchmi-left-unit="%" data-tchmi-top="439" data-tchmi-width="47" data-tchmi-width-unit="%" data-tchmi-height="300">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-card"]</script>
+<div id="Orion_Axis2_Title" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="10" data-tchmi-right="18" data-tchmi-height="30" data-tchmi-text="Axis 2" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-title"]</script>
+</div>
+<div id="Orion_Axis2_Position" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="48" data-tchmi-width="47" data-tchmi-width-unit="%" data-tchmi-height="31" data-tchmi-text="Actual position" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_Axis_2_NcToPlc_ActPos" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="50" data-tchmi-left-unit="%" data-tchmi-top="48" data-tchmi-right="18" data-tchmi-height="31" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value","orion-position"]</script>
+</div>
+<div id="Orion_Axis2_Label_83" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="83" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Actual velocity" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_Axis_2_NcToPlc_ActVelo" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="83" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Axis2_Label_110" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="110" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Drive powered" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_fbPower_2_Status" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="110" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Axis2_Label_137" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="137" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Forward limit input" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_bFLS_2" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="137" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Axis2_Label_164" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="164" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Reverse limit input" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_bRLS_2" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="164" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Axis2_Label_191" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="191" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Motion FB fault" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_AxisDiag_2_bError" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="191" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Axis2_Label_218" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="218" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Fault code / source" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_AxisDiag_2_ErrorID" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="57" data-tchmi-left-unit="%" data-tchmi-top="218" data-tchmi-width="19" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Plc_MAIN_AxisDiag_2_eSource" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="77" data-tchmi-left-unit="%" data-tchmi-top="218" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Axis2_Label_245" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="245" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="NC fault code" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_Axis_2_NcToPlc_ErrorCode" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="245" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+</div>
+<div id="OrionCardFault" data-tchmi-type="TcHmi.Controls.System.TcHmiContainer" data-tchmi-left="2" data-tchmi-left-unit="%" data-tchmi-top="755" data-tchmi-width="47" data-tchmi-width-unit="%" data-tchmi-height="230">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-card"]</script>
+<div id="Orion_Fault_Title" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="10" data-tchmi-right="18" data-tchmi-height="30" data-tchmi-text="Fault summary" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-title"]</script>
+</div>
+<div id="Orion_Fault_Label_48" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="48" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="First fault axis" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_ErrorAxis" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="48" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Fault_Label_75" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="75" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="First fault code" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_ErrorID" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="75" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Plc_MAIN_errDesc" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="107" data-tchmi-right="18" data-tchmi-height="96" data-tchmi-text="Awaiting PLC fault status" data-tchmi-text-vertical-alignment="Center" data-tchmi-word-wrap="true">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-help"]</script>
+</div>
+</div>
+<div id="OrionCardIo" data-tchmi-type="TcHmi.Controls.System.TcHmiContainer" data-tchmi-left="51" data-tchmi-left-unit="%" data-tchmi-top="755" data-tchmi-width="47" data-tchmi-width-unit="%" data-tchmi-height="230">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-card"]</script>
+<div id="Orion_Io_Title" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="10" data-tchmi-right="18" data-tchmi-height="30" data-tchmi-text="Digital I/O" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-title"]</script>
+</div>
+<div id="Orion_Io_Label_48" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="48" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Selector DI1" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_GVL_IO_bDi1" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="48" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Io_Label_75" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="75" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Selector DI2" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_GVL_IO_bDi2" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="75" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Io_Label_129" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="102" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Safety run output" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_bRun" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="102" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Io_Label_156" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="129" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Safety acknowledge output" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_bAck" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="129" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+<div id="Orion_Io_Label_183" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="18" data-tchmi-top="156" data-tchmi-width="54" data-tchmi-width-unit="%" data-tchmi-height="25" data-tchmi-text="Motor FSoE acknowledge output" data-tchmi-text-vertical-alignment="Center">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-label"]</script>
+</div>
+<div id="Orion_Plc_MAIN_bAckMotors" data-tchmi-type="TcHmi.Controls.Beckhoff.TcHmiTextblock" data-tchmi-left="56" data-tchmi-left-unit="%" data-tchmi-top="156" data-tchmi-right="18" data-tchmi-height="25" data-tchmi-text="—" data-tchmi-text-vertical-alignment="Center" data-tchmi-text-horizontal-alignment="Right">
+  <script data-tchmi-target-attribute="data-tchmi-class-names" type="application/json">["orion-value",""]</script>
+</div>
+</div>
+</div>
+</div>
+<div id="OrionRegion" data-tchmi-type="TcHmi.Controls.System.TcHmiRegion" data-tchmi-left="0" data-tchmi-top="52" data-tchmi-right="0" data-tchmi-bottom="0" data-tchmi-scrolling="Yes" data-tchmi-visibility="Collapsed"></div>
+</div>

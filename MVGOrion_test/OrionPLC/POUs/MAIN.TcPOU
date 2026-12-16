@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.15">
+<TcPlcObject Version="1.1.0.1" ProductVersion="3.1.4024.16">
   <POU Name="MAIN" Id="{52e48c36-38e3-41ca-ab8f-2aad529c5249}" SpecialFunc="None">
     <Declaration><![CDATA[PROGRAM MAIN
 
@@ -23,6 +23,11 @@ VAR
     fbHalt          : ARRAY[1..cNumAxes] OF MC_Halt;
 	fbMoveRel		: ARRAY[1..cNumAxes] OF MC_MoveRelative;
 	//fbSetPosOffset	: FB_SetPositionOffset;	
+
+	//Position Offest
+	fbWriteBias : MC_WriteParameter;
+    lrBias      : LREAL;;
+    bWriteBias  : BOOL;
 	
 	// Physical digital inputs — map each element to its sensor
 	// Assumption: TRUE = Limit reached 
@@ -61,7 +66,16 @@ VAR
 END_VAR
 ]]></Declaration>
     <Implementation>
-      <ST><![CDATA[// Initialize global status for this PLC cycle
+      <ST><![CDATA[//Write position offset
+// Call every PLC scan. Pulse bWriteBias to start the write.
+fbWriteBias(
+    Axis            := Axis[1],
+    Execute         := bWriteBias,
+    ParameterNumber := MC_AxisParameter.AxisEncoderOffset,
+    Value           := lrBias
+);
+
+// Initialize global status for this PLC cycle
 // --------------------------------------------------------
 bAllAxesPowered := TRUE;
 
@@ -89,42 +103,59 @@ FOR i := 1 TO cNumAxes DO
 END_FOR
 
 // DI2 DI1: 00 = halt, 01 = 5000, 10 or 11 = zero.
-bSelectorOff := NOT (GVL_IO.bDi1 OR GVL_IO.bD21);
-IF GVL_IO.bD21 THEN
+bSelectorOff := NOT (GVL_IO.bDi1 OR GVL_IO.bDi2);
+
+IF GVL_IO.bDi2 THEN
+	
     RequestedPos := 0.0;
+	
 ELSE
+	
     RequestedPos := 5000.0; // Used only when DI1 is on.
+	
 END_IF
 
 // A held selector must pass through 00 after power-up or manual halt.
 IF NOT bAllAxesPowered OR bHalt THEN
+	
     bSwitchesArmed := FALSE;
+	
 ELSIF bSelectorOff THEN
+	
     bSwitchesArmed := TRUE;
+	
 END_IF
 
 // Stop an unfinished move before reusing its FB for another target.
-bRequestHalt := NOT bSwitchesArmed OR bSelectorOff
-                OR (bMoveBusy AND (RequestedPos <> TargetPos));
+bRequestHalt := NOT bSwitchesArmed OR bSelectorOff OR (bMoveBusy AND (RequestedPos <> TargetPos));
+
 bHaltBusy := FALSE;
+
 FOR i := 1 TO cNumAxes DO
     fbHalt[i](
         Axis       := Axis[i],
         Execute    := bRequestHalt AND fbPower[i].Status,
         BufferMode := MC_Aborting
     );
+	
     bHaltBusy := bHaltBusy OR fbHalt[i].Busy;
+	
 END_FOR
 
 // Holding Execute high sends the move once. Drop it before a new target.
 IF bRequestHalt OR bHaltBusy OR (bMoveAbsExecute AND (RequestedPos <> TargetPos)) THEN
+	
     bMoveAbsExecute := FALSE;
+	
 ELSE
+	
     TargetPos := RequestedPos;
-    bMoveAbsExecute := TRUE;
+	bMoveAbsExecute := TRUE;
+	
 END_IF
 
 bMoveBusy := FALSE;
+
 FOR i := 1 TO cNumAxes DO
     fbMoveAbs[i](
         Axis       := Axis[i],
@@ -202,5 +233,49 @@ IF ErrorID <> PreviousErrorID THEN
 
 END_IF]]></ST>
     </Implementation>
+    <LineIds Name="MAIN">
+      <LineId Id="222" Count="0" />
+      <LineId Id="230" Count="5" />
+      <LineId Id="224" Count="0" />
+      <LineId Id="220" Count="0" />
+      <LineId Id="3" Count="28" />
+      <LineId Id="200" Count="0" />
+      <LineId Id="32" Count="0" />
+      <LineId Id="201" Count="0" />
+      <LineId Id="33" Count="0" />
+      <LineId Id="202" Count="0" />
+      <LineId Id="34" Count="0" />
+      <LineId Id="203" Count="0" />
+      <LineId Id="35" Count="0" />
+      <LineId Id="204" Count="0" />
+      <LineId Id="36" Count="3" />
+      <LineId Id="205" Count="0" />
+      <LineId Id="40" Count="0" />
+      <LineId Id="206" Count="0" />
+      <LineId Id="41" Count="0" />
+      <LineId Id="208" Count="0" />
+      <LineId Id="42" Count="0" />
+      <LineId Id="209" Count="0" />
+      <LineId Id="43" Count="3" />
+      <LineId Id="210" Count="0" />
+      <LineId Id="48" Count="0" />
+      <LineId Id="211" Count="0" />
+      <LineId Id="49" Count="5" />
+      <LineId Id="212" Count="0" />
+      <LineId Id="55" Count="0" />
+      <LineId Id="213" Count="0" />
+      <LineId Id="56" Count="3" />
+      <LineId Id="214" Count="0" />
+      <LineId Id="60" Count="0" />
+      <LineId Id="215" Count="0" />
+      <LineId Id="61" Count="0" />
+      <LineId Id="218" Count="0" />
+      <LineId Id="62" Count="0" />
+      <LineId Id="216" Count="1" />
+      <LineId Id="64" Count="2" />
+      <LineId Id="219" Count="0" />
+      <LineId Id="67" Count="74" />
+      <LineId Id="2" Count="0" />
+    </LineIds>
   </POU>
 </TcPlcObject>

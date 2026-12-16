@@ -618,7 +618,7 @@
                                 },
                                 "type": "object",
                                 "versions": [
-                                    1.0
+                                    1
                                 ]
                             },
                             {
@@ -703,7 +703,7 @@
                                 ],
                                 "type": "object",
                                 "versions": [
-                                    2.0
+                                    2
                                 ]
                             }
                         ]
@@ -1085,8 +1085,8 @@
                 "function": true,
                 "type": "object",
                 "versions": [
-                    1.0,
-                    2.0
+                    1,
+                    2
                 ],
                 "writeValue": {
                     "properties": {
@@ -1299,8 +1299,8 @@
             "SCHEMA": {
                 "function": true,
                 "versions": [
-                    1.0,
-                    2.0
+                    1,
+                    2
                 ],
                 "writeValue": {
                     "$ref": "tchmi:server#/definitions/event"
@@ -1396,7 +1396,7 @@
                         ],
                         "function": true,
                         "versions": [
-                            1.0
+                            1
                         ]
                     },
                     {
@@ -1459,7 +1459,7 @@
                         ],
                         "function": true,
                         "versions": [
-                            2.0
+                            2
                         ]
                     }
                 ]
@@ -1710,7 +1710,7 @@
                     {
                         "function": true,
                         "versions": [
-                            1.0
+                            1
                         ],
                         "writeValue": {
                             "properties": {
@@ -1746,7 +1746,7 @@
                     {
                         "function": true,
                         "versions": [
-                            2.0
+                            2
                         ],
                         "writeValue": {
                             "properties": {
@@ -1883,7 +1883,7 @@
                         "function": true,
                         "type": "string",
                         "versions": [
-                            1.0
+                            1
                         ],
                         "writeValue": {
                             "properties": {
@@ -1922,7 +1922,7 @@
                         ],
                         "type": "object",
                         "versions": [
-                            2.0
+                            2
                         ],
                         "writeValue": {
                             "properties": {
@@ -2356,7 +2356,7 @@
                         "function": true,
                         "type": "object",
                         "versions": [
-                            1.0
+                            1
                         ],
                         "writeValue": {
                             "anyOf": [
@@ -2394,7 +2394,7 @@
                         "function": true,
                         "type": "object",
                         "versions": [
-                            2.0
+                            2
                         ],
                         "writeValue": {
                             "additionalProperties": false,
@@ -2417,7 +2417,7 @@
                             ],
                             "type": "object",
                             "versions": [
-                                2.0
+                                2
                             ]
                         }
                     }
@@ -2608,7 +2608,7 @@
                         },
                         "type": "array",
                         "versions": [
-                            1.0
+                            1
                         ]
                     },
                     {
@@ -2646,7 +2646,7 @@
                         },
                         "type": "array",
                         "versions": [
-                            2.0
+                            2
                         ]
                     }
                 ]
@@ -2756,6 +2756,272 @@
                 },
                 "type": "object"
             },
+            "USEMAPPING": true
+        },
+        "PLC1.GVL_IO.bDi1": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::GVL_IO::bDi1",
+            "USEMAPPING": true
+        },
+        "PLC1.GVL_IO.bDi2": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::GVL_IO::bDi2",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.Axis.1.NcToPlc.ActPos": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::Axis[0]::NcToPlc::ActPos",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.Axis.1.NcToPlc.ActVelo": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::Axis[0]::NcToPlc::ActVelo",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.Axis.1.NcToPlc.ErrorCode": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::Axis[0]::NcToPlc::ErrorCode",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.Axis.2.NcToPlc.ActPos": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::Axis[1]::NcToPlc::ActPos",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.Axis.2.NcToPlc.ActVelo": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::Axis[1]::NcToPlc::ActVelo",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.Axis.2.NcToPlc.ErrorCode": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::Axis[1]::NcToPlc::ErrorCode",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.AxisDiag.1.ErrorID": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::AxisDiag[0]::ErrorID",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.AxisDiag.1.bError": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::AxisDiag[0]::bError",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.AxisDiag.1.eSource": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::AxisDiag[0]::eSource",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.AxisDiag.2.ErrorID": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::AxisDiag[1]::ErrorID",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.AxisDiag.2.bError": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::AxisDiag[1]::bError",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.AxisDiag.2.eSource": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::AxisDiag[1]::eSource",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.ErrorAxis": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::ErrorAxis",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.ErrorID": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::ErrorID",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.RequestedPos": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::RequestedPos",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.TargetPos": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::TargetPos",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.TargetVel": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::TargetVel",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.bAck": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::bAck",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.bAckMotors": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::bAckMotors",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.bAllAxesPowered": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::bAllAxesPowered",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.bEnableAll": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::bEnableAll",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.bFLS.1": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::bFLS[0]",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.bFLS.2": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::bFLS[1]",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.bHalt": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::bHalt",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.bHaltBusy": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::bHaltBusy",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.bMoveBusy": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::bMoveBusy",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.bRLS.1": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::bRLS[0]",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.bRLS.2": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::bRLS[1]",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.bRequestHalt": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::bRequestHalt",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.bReset": {
+            "ACCESS": 3,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::bReset",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.bRun": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::bRun",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.bSelectorOff": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::bSelectorOff",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.bSwitchesArmed": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::bSwitchesArmed",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.errDesc": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::errDesc",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.fbPower.1.Status": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::fbPower[0]::Status",
+            "USEMAPPING": true
+        },
+        "PLC1.MAIN.fbPower.2.Status": {
+            "ACCESS": 1,
+            "DOMAIN": "ADS",
+            "HIDDEN": false,
+            "MAPPING": "PLC1::MAIN::fbPower[1]::Status",
             "USEMAPPING": true
         },
         "RefreshDefinitions": {
@@ -3542,7 +3808,7 @@
                         ],
                         "type": "object",
                         "versions": [
-                            1.0
+                            1
                         ],
                         "writeValue": {
                             "type": "string"
@@ -3609,7 +3875,7 @@
                         ],
                         "type": "object",
                         "versions": [
-                            2.0
+                            2
                         ],
                         "writeValue": {
                             "type": "string"
@@ -5278,11 +5544,11 @@
     "VIDEOSEGMENTSIZE": 1048576,
     "VIRTUALDIRECTORIES": {
         "/": "..\\..\\GUI\\",
-        "/Beckhoff.TwinCAT.HMI.BaseTemplate": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.BaseTemplate.14.9.4\\runtimes\\native1.12-tchmi",
-        "/Beckhoff.TwinCAT.HMI.Controls": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.Controls.14.11.27\\runtimes\\native1.12-tchmi",
-        "/Beckhoff.TwinCAT.HMI.EcDiagnosticsControl": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.EcDiagnosticsControl.14.9.8\\runtimes\\native1.12-tchmi",
-        "/Beckhoff.TwinCAT.HMI.Framework": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.Framework.14.9.48\\runtimes\\native1.12-tchmi",
-        "/Beckhoff.TwinCAT.HMI.Functions": "..\\..\\Packages\\Beckhoff.TwinCAT.HMI.Functions.14.9.4\\runtimes\\native1.12-tchmi",
+        "/Beckhoff.TwinCAT.HMI.BaseTemplate": "..\\..\\packages\\Beckhoff.TwinCAT.HMI.BaseTemplate.14.9.4\\runtimes\\native1.12-tchmi",
+        "/Beckhoff.TwinCAT.HMI.Controls": "..\\..\\packages\\Beckhoff.TwinCAT.HMI.Controls.14.11.27\\runtimes\\native1.12-tchmi",
+        "/Beckhoff.TwinCAT.HMI.EcDiagnosticsControl": "..\\..\\packages\\Beckhoff.TwinCAT.HMI.EcDiagnosticsControl.14.9.8\\runtimes\\native1.12-tchmi",
+        "/Beckhoff.TwinCAT.HMI.Framework": "..\\..\\packages\\Beckhoff.TwinCAT.HMI.Framework.14.9.48\\runtimes\\native1.12-tchmi",
+        "/Beckhoff.TwinCAT.HMI.Functions": "..\\..\\packages\\Beckhoff.TwinCAT.HMI.Functions.14.9.4\\runtimes\\native1.12-tchmi",
         "/bin": "..\\..\\GUI\\bin\\"
     }
 }
